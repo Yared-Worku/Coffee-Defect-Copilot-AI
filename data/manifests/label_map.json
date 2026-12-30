@@ -1,0 +1,32 @@
+{
+  "dataset": "kaggle_17_defects",
+  "canonical_classes": [
+    "full_black",
+    "sour",
+    "foreign_matter",
+    "partial_black",
+    "broken",
+    "insect_damaged",
+    "shell",
+    "other_defect"
+  ],
+  "mappings": {
+    "Full Black": "full_black",
+    "Full Sour": "sour",
+    "Partial Sour": "sour",
+    "Fungus Damange": "foreign_matter",
+    "Husk": "foreign_matter",
+    "Partial Black": "partial_black",
+    "Broken": "broken",
+    "Cut": "broken",
+    "Severe Insect Damange": "insect_damaged",
+    "Slight Insect Damage": "insect_damaged",
+    "Shell": "shell",
+    "Dry Cherry": "other_defect",
+    "Fade": "other_defect",
+    "Floater": "other_defect",
+    "Immature": "other_defect",
+    "Parchment": "other_defect",
+    "Withered": "other_defect"
+  }
+}
