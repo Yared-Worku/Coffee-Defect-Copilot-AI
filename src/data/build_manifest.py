@@ -10,6 +10,7 @@ MAP_PATH = Path("data/manifests/label_map.json")
 OUT_CSV = Path("data/manifests/dataset_manifest.csv")
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp"}
 
+
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -17,13 +18,14 @@ def sha256_file(path: Path) -> str:
             h.update(chunk)
     return h.hexdigest()
 
+
 def assign_splits(items: list[dict], seed: int = 42) -> None:
     rng = random.Random(seed)
     by_label: dict[str, list[dict]] = {}
     for row in items:
         by_label.setdefault(row["canonical_label"], []).append(row)
 
-    for label, rows in by_label.items():
+    for rows in by_label.values():
         rng.shuffle(rows)
         n = len(rows)
         n_train = int(n * 0.70)
@@ -36,10 +38,14 @@ def assign_splits(items: list[dict], seed: int = 42) -> None:
             else:
                 row["split"] = "test"
 
+
 def main() -> None:
     label_map = json.loads(MAP_PATH.read_text(encoding="utf-8"))
     mappings = label_map["mappings"]
+
+    seen_hashes: dict[str, dict] = {}
     rows: list[dict] = []
+    dropped_dups = 0
 
     for folder in sorted([p for p in RAW_DIR.iterdir() if p.is_dir()]):
         raw_label = folder.name
@@ -53,15 +59,28 @@ def main() -> None:
             except Exception:
                 continue
 
-            rows.append({
+            digest = sha256_file(path)
+            if digest in seen_hashes:
+                dropped_dups += 1
+                first = seen_hashes[digest]
+                if first["canonical_label"] != canonical:
+                    print(
+                        f"WARNING cross-label dup: {path.as_posix()} ({canonical}) "
+                        f"matches {first['image_path']} ({first['canonical_label']})"
+                    )
+                continue
+
+            row = {
                 "image_path": path.as_posix(),
                 "raw_label": raw_label,
                 "canonical_label": canonical,
                 "width": width,
                 "height": height,
-                "sha256": sha256_file(path),
+                "sha256": digest,
                 "split": "",
-            })
+            }
+            seen_hashes[digest] = row
+            rows.append(row)
 
     assign_splits(rows, seed=42)
 
@@ -72,9 +91,13 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
 
-    unique_hashes = len({r["sha256"] for r in rows})
-    print(f"Wrote {len(rows)} rows to {OUT_CSV}")
-    print(f"Unique SHA-256 hashes: {unique_hashes} (duplicates: {len(rows) - unique_hashes})")
+    split_counts: dict[str, int] = {}
+    for r in rows:
+        split_counts[r["split"]] = split_counts.get(r["split"], 0) + 1
+
+    print(f"Wrote {len(rows)} unique rows to {OUT_CSV} (dropped {dropped_dups} exact duplicates)")
+    print("Splits:", dict(sorted(split_counts.items())))
+
 
 if __name__ == "__main__":
     main()
