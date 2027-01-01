@@ -1,0 +1,10 @@
+{
+  "broken": 0,
+  "foreign_matter": 1,
+  "full_black": 2,
+  "insect_damaged": 3,
+  "other_defect": 4,
+  "partial_black": 5,
+  "shell": 6,
+  "sour": 7
+}
