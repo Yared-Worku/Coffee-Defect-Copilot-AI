@@ -1,0 +1,29 @@
+image_path,raw_label,true_label,pred_label,confidence
+data/raw/kaggle_17_defects/Fade/Fade_27.jpg,Fade,other_defect,insect_damaged,0.983
+data/raw/kaggle_17_defects/Fungus Damange/Fungus Damage_36.jpg,Fungus Damange,foreign_matter,partial_black,0.9623
+data/raw/kaggle_17_defects/Slight Insect Damage/Slight Insect Damage_29.jpg,Slight Insect Damage,insect_damaged,partial_black,0.9492
+data/raw/kaggle_17_defects/Dry Cherry/Dry Cherry_33.jpg,Dry Cherry,other_defect,sour,0.9376
+data/raw/kaggle_17_defects/Cut/Cut_55.jpg,Cut,broken,other_defect,0.9361
+data/raw/kaggle_17_defects/Fade/Fade_28.jpg,Fade,other_defect,insect_damaged,0.8932
+data/raw/kaggle_17_defects/Parchment/Parchment_37.jpg,Parchment,other_defect,sour,0.8592
+data/raw/kaggle_17_defects/Fungus Damange/Fungus Damage_58.jpg,Fungus Damange,foreign_matter,sour,0.8567
+data/raw/kaggle_17_defects/Cut/Cut_33.jpg,Cut,broken,insect_damaged,0.841
+data/raw/kaggle_17_defects/Severe Insect Damange/Severe Insect Damange_44.jpg,Severe Insect Damange,insect_damaged,partial_black,0.7946
+data/raw/kaggle_17_defects/Full Sour/Full Sour_23.jpg,Full Sour,sour,other_defect,0.7727
+data/raw/kaggle_17_defects/Floater/Floater_46.jpg,Floater,other_defect,broken,0.7724
+data/raw/kaggle_17_defects/Shell/Shell_15.jpg,Shell,shell,other_defect,0.748
+data/raw/kaggle_17_defects/Broken/Broken_55.jpg,Broken,broken,other_defect,0.7412
+data/raw/kaggle_17_defects/Fade/Fade_25.jpg,Fade,other_defect,insect_damaged,0.7394
+data/raw/kaggle_17_defects/Dry Cherry/Dry Cherry_01.jpg,Dry Cherry,other_defect,sour,0.7346
+data/raw/kaggle_17_defects/Partial Black/Partial Black_65.jpg,Partial Black,partial_black,insect_damaged,0.7133
+data/raw/kaggle_17_defects/Husk/Husk_40.jpg,Husk,foreign_matter,partial_black,0.6998
+data/raw/kaggle_17_defects/Cut/Cut_66.jpg,Cut,broken,other_defect,0.6732
+data/raw/kaggle_17_defects/Fungus Damange/Fungus Damage_67.jpg,Fungus Damange,foreign_matter,sour,0.6267
+data/raw/kaggle_17_defects/Cut/Cut_64.jpg,Cut,broken,sour,0.6067
+data/raw/kaggle_17_defects/Partial Black/Partial Black_08.jpg,Partial Black,partial_black,foreign_matter,0.5926
+data/raw/kaggle_17_defects/Cut/Cut_65.jpg,Cut,broken,other_defect,0.5681
+data/raw/kaggle_17_defects/Partial Black/Partial Black_39.jpg,Partial Black,partial_black,foreign_matter,0.5495
+data/raw/kaggle_17_defects/Slight Insect Damage/Slight Insect Damage_20.jpg,Slight Insect Damage,insect_damaged,broken,0.497
+data/raw/kaggle_17_defects/Parchment/Parchment_48.jpg,Parchment,other_defect,sour,0.4868
+data/raw/kaggle_17_defects/Husk/Husk_06.jpg,Husk,foreign_matter,partial_black,0.4343
+data/raw/kaggle_17_defects/Broken/Broken_05.jpg,Broken,broken,sour,0.3402
